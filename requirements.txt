@@ -1,0 +1,8 @@
+psycopg[binary]
+python-dotenv
+psycopg_pool
+google-genai
+pydantic
+sqlglot
+fastapi
+uvicorn[standard]

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="QueryAI - Intelligent database assistant powered by Gemini and PostgreSQL.">
+
+    <title>QueryAI | Intelligent Data Workspace</title>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+        <!-- ================= SIDEBAR ================= -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <!-- Branding -->
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i data-lucide="database"></i>
+                </div>
+
+                <div class="brand-text">
+                    <h1>Query<span>AI</span></h1>
+                    <p>DATA INTELLIGENCE</p>
+                </div>
+
+                <button id="close-sidebar-button" class="icon-button mobile-only" type="button"
+                    aria-label="Close sidebar">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+            <!-- New Conversation -->
+            <div class="sidebar-actions">
+
+                <button id="new-chat-button" class="new-chat-button" type="button">
+
+                    <i data-lucide="plus"></i>
+                    <span>New conversation</span>
+
+                </button>
+
+            </div>
+
+            <!-- Search Conversations -->
+            <div class="search-container">
+
+                <i data-lucide="search"></i>
+
+                <input type="search" id="conversation-search" placeholder="Search conversations..."
+                    aria-label="Search conversations">
+
+            </div>
+
+            <!-- Conversation History -->
+            <div class="history-section">
+
+                <div class="section-heading">
+
+                    <span>CONVERSATIONS</span>
+
+                    <button id="delete-all-button" class="icon-button danger-button" type="button"
+                        title="Delete all conversations" aria-label="Delete all conversations">
+
+                        <i data-lucide="trash-2"></i>
+
+                    </button>
+
+                </div>
+
+                <div id="conversation-list" class="conversation-list">
+
+                    <div class="sidebar-loading">
+                        Loading conversations...
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Database Information -->
+            <div class="sidebar-bottom">
+
+                <div class="database-card">
+
+                    <div class="database-card-header">
+
+                        <div class="database-icon">
+                            <i data-lucide="database"></i>
+                        </div>
+
+                        <div>
+                            <h4>PostgreSQL</h4>
+                            <p>ecommerce_db</p>
+                        </div>
+
+                    </div>
+
+                    <div class="database-card-footer">
+
+                        <span class="security-label">
+
+                            <i data-lucide="shield-check"></i>
+                            Read-only access
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- Developer Profile -->
+                <div class="profile-section">
+
+                    <div class="profile-avatar">
+                        PT
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>Parshwanath Takmoge</strong>
+                        <span>Developer workspace</span>
+                    </div>
+
+                </div>
+        </aside>
+
+        <!-- ================= MAIN WORKSPACE ================= -->
+
+        <main class="main-layout">
+
+            <!-- Top Navigation -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button id="menu-button" class="icon-button mobile-only" type="button" aria-label="Open sidebar">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div class="workspace-heading">
+
+                        <h2>AI Database Assistant</h2>
+                        <p>Intelligent data workspace</p>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-actions">
+
+                    <!-- Backend Status -->
+                    <div id="connection-status" class="connection-status" role="status">
+
+                        <span id="status-dot" class="status-dot"></span>
+
+                        <span id="status-text">
+                            Checking...
+                        </span>
+
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="icon-button theme-toggle" type="button" title="Switch theme"
+                        aria-label="Switch theme">
+
+                        <i data-lucide="moon"></i>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- ================= CHAT WORKSPACE ================= -->
+
+            <section class="chat-section">
+
+                <!-- Scrollable Content -->
+                <div class="chat-content" id="chat-content">
+
+                    <!-- Welcome Dashboard -->
+                    <div id="welcome-screen" class="welcome-screen">
+
+                        <div class="welcome-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+
+                        <div class="welcome-label">
+                            INTELLIGENCE MEETS DATA
+                        </div>
+
+                        <h2>Your data, understood.</h2>
+
+                        <p class="welcome-description">
+
+                            Turn everyday questions into meaningful
+                            business insights. Explore your database
+                            using natural language.
+
+                        </p>
+
+                        <!-- Suggested Questions -->
+                        <div class="suggestions-grid">
+
+                            <!-- Revenue -->
+                            <button class="suggestion-card" type="button" data-question="What is our total revenue?">
+
+                                <div class="suggestion-icon">
+                                    <i data-lucide="trending-up"></i>
+                                </div>
+
+                                <div class="suggestion-text">
+
+                                    <h3>Revenue analytics</h3>
+                                    <p>What is our total revenue?</p>
+
+                                </div>
+
+                                <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                            </button>
+
+                            <!-- Customers -->
+                            <button class="suggestion-card" type="button" data-question="Show customers from Pune.">
+
+                                <div class="suggestion-icon">
+                                    <i data-lucide="users"></i>
+                                </div>
+
+                                <div class="suggestion-text">
+
+                                    <h3>Customer insights</h3>
+                                    <p>Show customers from Pune.</p>
+
+                                </div>
+
+                                <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                            </button>
+
+                            <!-- Products -->
+                            <button class="suggestion-card" type="button"
+                                data-question="Show the top 3 most expensive products.">
+
+                                <div class="suggestion-icon">
+                                    <i data-lucide="package"></i>
+                                </div>
+
+                                <div class="suggestion-text">
+
+                                    <h3>Product performance</h3>
+                                    <p>Explore the top 3 products.</p>
+
+                                </div>
+
+                                <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                            </button>
+
+                            <!-- Orders -->
+                            <button class="suggestion-card" type="button"
+                                data-question="How many orders have been placed?">
+
+                                <div class="suggestion-icon">
+                                    <i data-lucide="shopping-bag"></i>
+                                </div>
+
+                                <div class="suggestion-text">
+
+                                    <h3>Order analysis</h3>
+                                    <p>How many orders do we have?</p>
+
+                                </div>
+
+                                <i data-lucide="arrow-up-right" class="suggestion-arrow"></i>
+
+                            </button>
+
+                        </div>
+
+                        <div class="welcome-footer">
+
+                            <i data-lucide="shield-check"></i>
+
+                            Designed for secure,
+                            read-only database exploration.
+
+                        </div>
+
+                    </div>
+
+                    <!-- Conversation Messages -->
+                    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+
+                    </div>
+
+                </div>
+
+                <!-- ================= QUESTION COMPOSER ================= -->
+
+                <div class="composer-wrapper">
+
+                    <form id="chat-form" class="chat-form">
+
+                        <textarea id="question-input" placeholder="Ask anything about your database..."
+                            aria-label="Your database question" rows="2" required></textarea>
+
+                        <div class="composer-toolbar">
+
+                            <div class="composer-info">
+
+                                <span class="model-label">
+
+                                    <i data-lucide="sparkles"></i>
+                                    Gemini AI
+
+                                </span>
+
+                                <span class="composer-divider"></span>
+
+                                <span class="validation-label">
+
+                                    <i data-lucide="shield-check"></i>
+                                    SQL validation
+
+                                </span>
+
+                            </div>
+
+                            <button id="send-button" class="send-button" type="submit" aria-label="Send question">
+
+                                <i data-lucide="arrow-up"></i>
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                    <div class="composer-footer">
+
+                        <span>
+                            Powered by Gemini, PostgreSQL & FastAPI
+                        </span>
+
+                        <span class="keyboard-hint">
+                            Enter to send
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- ================= CONFIRMATION MODAL ================= -->
+
+    <dialog id="confirmation-modal" class="modal" aria-labelledby="modal-title" aria-describedby="modal-description">
+
+        <div class="modal-content">
+
+            <div class="modal-icon">
+                <i data-lucide="alert-triangle"></i>
+            </div>
+
+            <h3 id="modal-title">
+                Delete conversation?
+            </h3>
+
+            <p id="modal-description">
+
+                This action cannot be undone.
+
+            </p>
+
+            <div class="modal-actions">
+
+                <button id="modal-cancel" class="secondary-button" type="button">
+
+                    Cancel
+
+                </button>
+
+                <button id="modal-confirm" class="confirm-delete-button" type="button">
+
+                    Delete
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+    <!-- ================= TOAST NOTIFICATIONS ================= -->
+
+    <div id="toast-container" class="toast-container" aria-live="polite">
+
+    </div>
+
+</body>
+
+</html>
